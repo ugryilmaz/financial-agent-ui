@@ -1,0 +1,39 @@
+import { z } from "zod";
+
+export const revenueSchema = z.object({
+  ticker: z.string(),
+  companyName: z.string(),
+  metric: z.literal("revenue"),
+  value: z.number(),
+  currency: z.literal("USD"),
+  periodStart: z.string(),
+  periodEnd: z.string(),
+  filedAt: z.string().nullable(),
+  filingForm: z.enum(["10-Q", "10-K"]),
+  sourceUrl: z.string().url(),
+});
+
+export const responseSchema = z.object({
+  data: z.object({
+    answer: z.string(),
+    steps: z.array(
+      z.object({
+        toolCalls: z.array(
+          z.object({
+            toolName: z.string(),
+            input: z.unknown(),
+          }),
+        ),
+        toolResults: z.array(
+          z.object({
+            toolName: z.string(),
+            output: z.unknown(),
+          }),
+        ),
+      }),
+    ),
+  }),
+});
+
+export type Revenue = z.infer<typeof revenueSchema>;
+export type AgentResponse = z.infer<typeof responseSchema>;

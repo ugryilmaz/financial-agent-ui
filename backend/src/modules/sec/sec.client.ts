@@ -1,10 +1,6 @@
 import { env } from "../../config/env.js";
 
 export async function fetchSecData(url: string): Promise<unknown> {
-  if (!env.SEC_CONTACT_EMAIL) {
-    throw "Contact mail tanımlı değil";
-  }
-
   const response = await fetch(url, {
     headers: {
       Accept: "application/json",

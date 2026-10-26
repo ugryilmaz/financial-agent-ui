@@ -42,6 +42,15 @@ export const quarterlyRevenueSchema = z.object({
   sourceUrl: z.string().url(),
 });
 
+export const revenueToolInputSchema = z.object({
+  ticker: z
+    .string()
+    .trim()
+    .min(1)
+    .max(10)
+    .describe("SEC kayıtlarında aranacak şirketin hisse sembolü."),
+});
+
 export type Company = {
   cik: string;
   name: string;

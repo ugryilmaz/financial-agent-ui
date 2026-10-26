@@ -32,7 +32,6 @@ export const secRoute: FastifyPluginAsync = async (app) => {
       request.log.error({ err: error }, "SEC finansal verisi alınamadı");
 
       return reply.code(502).send({
-        error: "FINANCIAL_DATA_PROVIDER_ERROR",
         message: "SEC verisine şu anda erişilemedi.",
       });
     }
