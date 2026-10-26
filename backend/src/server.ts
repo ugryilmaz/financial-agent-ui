@@ -4,7 +4,7 @@ import { env } from "./config/env.js";
 const start = async (): Promise<void> => {
   try {
     await app.listen({
-      port: 3000,
+      port: 3001,
       host: "127.0.0.1",
     });
   } catch (error) {
