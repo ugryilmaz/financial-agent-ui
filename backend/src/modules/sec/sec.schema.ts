@@ -1,0 +1,50 @@
+import { z } from "zod";
+
+export const tickerDirectorySchema = z.record(
+  z.string(),
+  z.object({
+    cik_str: z.number(),
+    ticker: z.string(),
+    title: z.string(),
+  }),
+);
+
+export const companyFactsSchema = z.object({
+  facts: z.object({
+    "us-gaap": z.record(z.string(), z.unknown()),
+  }),
+});
+
+export const revenueFactSchema = z.object({
+  units: z.object({
+    USD: z.array(z.unknown()),
+  }),
+});
+
+export const quarterlyObservationSchema = z.object({
+  start: z.string(),
+  end: z.string(),
+  val: z.number(),
+  form: z.enum(["10-Q", "10-K"]),
+  filed: z.string().optional(),
+});
+
+export const quarterlyRevenueSchema = z.object({
+  ticker: z.string(),
+  companyName: z.string(),
+  metric: z.literal("revenue"),
+  value: z.number(),
+  currency: z.literal("USD"),
+  periodStart: z.string(),
+  periodEnd: z.string(),
+  filedAt: z.string().nullable(),
+  filingForm: z.enum(["10-Q", "10-K"]),
+  sourceUrl: z.string().url(),
+});
+
+export type Company = {
+  cik: string;
+  name: string;
+};
+
+export type QuarterlyRevenue = z.infer<typeof quarterlyRevenueSchema>;

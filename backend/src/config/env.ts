@@ -1,7 +1,9 @@
+import "dotenv/config";
 import { z } from "zod";
 
-const envShcema = z.object({
+const envSchema = z.object({
   WEB_ORIGIN: z.string().default("http://localhost:5173"),
+  SEC_CONTACT_EMAIL: z.string(),
 });
 
-export const env = envShcema.parse(process.env);
+export const env = envSchema.parse(process.env);

@@ -2,6 +2,7 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { env } from "./config/env.js";
 import { chatRoutes } from "./modules/chat/chat.route.js";
+import { secRoute } from "./modules/sec/sec.route.js";
 
 export const app = Fastify({
   logger: true,
@@ -13,6 +14,10 @@ await app.register(cors, {
 
 app.register(chatRoutes, {
   prefix: "/api/chat",
+});
+
+app.register(secRoute, {
+  prefix: "/api/sec-data",
 });
 
 app.get("/health", async () => ({
