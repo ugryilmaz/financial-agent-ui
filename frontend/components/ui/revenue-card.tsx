@@ -8,84 +8,99 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import type { Revenue } from "@/lib/schemas/agent";
+import { formatCurrency, formatDate } from "@/lib/utils";
+import { CalendarDays, ExternalLink, TrendingUp } from "lucide-react";
 
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    notation: "compact",
-    maximumFractionDigits: 2,
-  }).format(value);
-}
+function Detail({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof CalendarDays;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex gap-3">
+      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted">
+        <Icon className="size-4 text-muted-foreground" />
+      </div>
 
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("tr-TR", {
-    dateStyle: "medium",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T00:00:00Z`));
+      <div className="min-w-0">
+        <p className="text-xs text-muted-foreground">{label}</p>
+        <p className="mt-1 text-sm font-medium">{value}</p>
+      </div>
+    </div>
+  );
 }
 
 export function RevenueCard({ revenue }: { revenue: Revenue }) {
   return (
-    <Card className="w-full">
-      <CardHeader>
+    <Card className="mt-3 w-full max-w-xl overflow-hidden gap-0">
+      <div className="h-1 bg-primary" />
+
+      <CardHeader className="pb-4">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <Badge variant="secondary">SEC EDGAR</Badge>
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+              <TrendingUp className="size-5 text-primary" />
+            </div>
 
-            <CardTitle className="mt-3">{revenue.companyName}</CardTitle>
+            <div className="min-w-0">
+              <CardTitle className="text-base">{revenue.companyName}</CardTitle>
 
-            <CardDescription className="mt-1">
-              {revenue.ticker} · Bildirilen dönem geliri
-            </CardDescription>
+              <CardDescription className="mt-1">
+                {revenue.ticker} · Gelir raporu
+              </CardDescription>
+            </div>
           </div>
 
-          <Badge variant="outline">{revenue.filingForm}</Badge>
+          <Badge variant="secondary">{revenue.filingForm}</Badge>
         </div>
       </CardHeader>
 
-      <CardContent>
-        <p className="text-3xl font-semibold tracking-tight">
-          {formatCurrency(revenue.value)}
-        </p>
+      <CardContent className="space-y-5">
+        <div className="rounded-xl bg-muted/50 p-4">
+          <p className="text-sm text-muted-foreground">Raporlanan gelir</p>
 
-        <p className="mt-1 text-sm text-muted-foreground">{revenue.currency}</p>
+          <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+            <span className="ml-2 text-base font-medium text-muted-foreground">
+              milyar {revenue.currency}
+            </span>
+          </p>
 
-        <Separator className="my-5" />
+          <p className="mt-2 text-sm text-muted-foreground">
+            {formatCurrency(revenue.value, revenue.currency)}
+          </p>
+        </div>
 
-        <dl className="grid grid-cols-2 gap-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Detail
+            icon={CalendarDays}
+            label="Raporlama dönemi"
+            value={`${formatDate(revenue.periodStart)} – ${formatDate(revenue.periodEnd)}`}
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t pt-4">
           <div>
-            <dt className="text-sm text-muted-foreground">Dönem başlangıcı</dt>
-            <dd className="mt-1 text-sm font-medium">
-              {formatDate(revenue.periodStart)}
-            </dd>
+            <p className="text-sm font-medium">Veri kaynağı</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              U.S. Securities and Exchange Commission
+            </p>
           </div>
 
-          <div>
-            <dt className="text-sm text-muted-foreground">Dönem bitişi</dt>
-            <dd className="mt-1 text-sm font-medium">
-              {formatDate(revenue.periodEnd)}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="text-sm text-muted-foreground">Bildirim tarihi</dt>
-            <dd className="mt-1 text-sm font-medium">
-              {revenue.filedAt ? formatDate(revenue.filedAt) : "Belirtilmemiş"}
-            </dd>
-          </div>
-        </dl>
-
-        <Separator className="my-5" />
-
-        <a
-          href={revenue.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-        >
-          SEC kaynak verisini aç ↗
-        </a>
+          <a
+            href={revenue.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SEC kaynağını yeni sekmede aç"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent"
+          >
+            SEC
+            <ExternalLink className="size-3.5" />
+          </a>
+        </div>
       </CardContent>
     </Card>
   );

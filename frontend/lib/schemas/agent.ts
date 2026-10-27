@@ -37,3 +37,5 @@ export const responseSchema = z.object({
 
 export type Revenue = z.infer<typeof revenueSchema>;
 export type AgentResponse = z.infer<typeof responseSchema>;
+
+export type AgentStep = AgentResponse["data"]["steps"][number];
