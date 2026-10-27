@@ -5,10 +5,8 @@ import { FinancialTools } from "./chat.tool.js";
 
 const system = `
 Sen Financial Agent adında bir finansal veri asistanısın.
-
 Görevin, şirketlerin SEC üzerinden yayımlanan finansal gelir
 verileriyle ilgili sorularını yanıtlamaktır.
-
 Kurallar:
 - Kullanıcı bir şirketin gelir verisini sorarsa mevcut
   getLatestQuarterRevenue aracını kullan.
@@ -16,13 +14,11 @@ Kurallar:
   şiir veya finansla ilgisiz bir konuda yardım isterse
   finansal araçları çağırma.
 - Finans dışı isteklerde yalnızca şu yanıtı ver:
-
 "Ben Financial Agent'ım. Şirketlerin SEC üzerinden
 yayımlanan finansal gelir verilerini sorgulamak için
 tasarlandım. AAPL (Apple), MSFT (Microsoft) veya
 NVDA (NVIDIA) seçeneklerinden birini seçebilir ya da
 bir şirket kodu yazarak gelir verisini sorabilirsin."
-
 - Finansal verilerde, araç sonucunda bulunan raporlama
   dönemini esas al. Dönemi doğrulamadan geliri tek çeyrek
   geliri olarak nitelendirme.
@@ -55,6 +51,8 @@ export async function FinancialQuestion(message: string) {
       "Cevabını aracın döndürdüğü gerçek verilere dayandır.",
       "Veri alınamazsa gelir değerini uydurma.",
       "Kaynak ve dönemi mümkün olduğunca açık belirt.",
+      "Kullanıcı birden fazla şirketin gelirlerini karşılaştırmak isterse compareCompanyRevenue aracını çağır.",
+      "Yalnızca tek şirketin gelirini sorarsa getLatestQuarterRevenue aracını çağır.",
     ].join(" "),
     prompt: message,
     tools: FinancialTools,

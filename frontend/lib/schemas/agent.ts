@@ -10,7 +10,7 @@ export const revenueSchema = z.object({
   periodEnd: z.string(),
   filedAt: z.string().nullable(),
   filingForm: z.enum(["10-Q", "10-K"]),
-  sourceUrl: z.string().url(),
+  sourceUrl: z.string(),
 });
 
 export const responseSchema = z.object({
@@ -34,6 +34,12 @@ export const responseSchema = z.object({
     ),
   }),
 });
+
+export const revenueComparisonSchema = z.object({
+  companies: z.array(revenueSchema).min(2).max(5),
+});
+
+export type RevenueComparison = z.infer<typeof revenueComparisonSchema>;
 
 export type Revenue = z.infer<typeof revenueSchema>;
 export type AgentResponse = z.infer<typeof responseSchema>;

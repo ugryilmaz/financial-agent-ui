@@ -1,7 +1,10 @@
 import { tool } from "ai";
 
 import { getLatestQuarterRevenue } from "../sec/sec.service.js";
-import { revenueToolInputSchema } from "../sec/sec.schema.js";
+import {
+  revenueComparisonToolInputSchema,
+  revenueToolInputSchema,
+} from "../sec/sec.schema.js";
 
 export const FinancialTools = {
   getLatestQuarterRevenue: tool({
@@ -16,6 +19,24 @@ export const FinancialTools = {
 
     execute: async ({ ticker }) => {
       return getLatestQuarterRevenue(ticker);
+    },
+  }),
+
+  compareCompanyRevenue: tool({
+    description: [
+      "İki veya daha fazla şirketin SEC kayıtlarındaki",
+      "en güncel uygun gelir verilerini karşılaştırmak için getirir.",
+      "Kullanıcı birden fazla şirketin gelirini karşılaştırmak istediğinde kullan.",
+    ].join(" "),
+
+    inputSchema: revenueComparisonToolInputSchema,
+
+    execute: async ({ tickers }) => {
+      const companies = await Promise.all(
+        tickers.map((ticker) => getLatestQuarterRevenue(ticker)),
+      );
+
+      return { companies };
     },
   }),
 };

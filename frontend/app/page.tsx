@@ -20,7 +20,14 @@ import {
 } from "@/components/ui/input-group";
 
 import { RevenueCard } from "@/components/ui/revenue-card";
-import { AgentStep, Revenue } from "@/lib/schemas/agent";
+import { RevenueComparison } from "@/components/ui/revenue-comparison";
+import {
+  revenueComparisonSchema,
+  revenueSchema,
+  type AgentStep,
+  type Revenue,
+  type RevenueComparison as RevenueComparisonData,
+} from "@/lib/schemas/agent";
 import { Badge } from "@/components/ui/badge";
 
 type ChatResponse = {
@@ -37,6 +44,7 @@ type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   revenue?: Revenue;
+  comparison?: RevenueComparisonData;
 };
 
 const SUGGESTED_COMPANIES = [
@@ -112,7 +120,7 @@ export default function Home() {
 
       const payload = (await response.json()) as ChatResponse;
 
-      console.log("payload", payload);
+      console.log("payload:", payload);
 
       if (!response.ok) {
         const errorMessage = "Backend isteği başarısız oldu.";
@@ -123,10 +131,25 @@ export default function Home() {
       const steps = payload.data?.steps;
 
       let revenue: Revenue | undefined;
+      let comparison: RevenueComparisonData | undefined;
       for (const step of steps ?? []) {
         for (const result of step.toolResults ?? []) {
           if (result.toolName === "getLatestQuarterRevenue") {
-            revenue = result.output as Revenue;
+            const parsedRevenue = revenueSchema.safeParse(result.output);
+
+            if (!parsedRevenue.success) {
+              throw new Error("Validasyon hatası");
+            }
+            revenue = parsedRevenue.data;
+          }
+          if (result.toolName === "compareCompanyRevenue") {
+            const parsed = revenueComparisonSchema.safeParse(result.output);
+
+            if (!parsed.success) {
+              throw new Error("Geçersiz karşılaştırma verisi");
+            }
+
+            comparison = parsed.data;
           }
         }
       }
@@ -144,6 +167,7 @@ export default function Home() {
                 ...item,
                 content: answer,
                 revenue,
+                comparison,
               }
             : item,
         ),
@@ -158,7 +182,6 @@ export default function Home() {
             ? {
                 ...item,
                 content: `İstek başarısız oldu: ${errorMessage}`,
-                revenue: undefined,
               }
             : item,
         ),
@@ -259,6 +282,9 @@ export default function Home() {
 
                           {item.revenue && (
                             <RevenueCard revenue={item.revenue} />
+                          )}
+                          {item.comparison && (
+                            <RevenueComparison comparison={item.comparison} />
                           )}
                         </MessageContent>
                       </Message>
