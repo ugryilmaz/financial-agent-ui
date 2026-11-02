@@ -1,105 +1,125 @@
 import {
+  ArrowUpRight,
+  CalendarDays,
+  CircleDollarSign,
+  FileText,
+  ShieldAlert,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import type { Revenue } from "@/lib/schemas/agent";
 import { formatCurrency, formatDate } from "@/lib/utils";
-import { CalendarDays, ExternalLink, TrendingUp } from "lucide-react";
 
-function Detail({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: typeof CalendarDays;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex gap-3">
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted">
-        <Icon className="size-4 text-muted-foreground" />
-      </div>
-
-      <div className="min-w-0">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="mt-1 text-sm font-medium">{value}</p>
-      </div>
-    </div>
-  );
+function formatBillions(value: number) {
+  return new Intl.NumberFormat("tr-TR", {
+    maximumFractionDigits: 1,
+  }).format(value / 1_000_000_000);
 }
 
 export function RevenueCard({ revenue }: { revenue: Revenue }) {
   return (
-    <Card className="mt-3 w-full max-w-xl overflow-hidden gap-0">
-      <div className="h-1 bg-primary" />
+    <Card className="relative mt-3 w-full max-w-xl gap-0 overflow-hidden border border-white/10 bg-slate-950 py-0 text-white shadow-xl shadow-slate-950/10 ring-0">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-emerald-400/15 blur-3xl"
+      />
 
-      <CardHeader className="pb-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-              <TrendingUp className="size-5 text-primary" />
-            </div>
-
-            <div className="min-w-0">
-              <CardTitle className="text-base">{revenue.companyName}</CardTitle>
-
-              <CardDescription className="mt-1">
-                {revenue.ticker} · Gelir raporu
-              </CardDescription>
-            </div>
+      <CardHeader className="relative gap-5 px-5 pt-5 sm:px-7 sm:pt-7">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+            <CircleDollarSign className="size-4" />
+            Gelir özeti
           </div>
+          <Badge className="border border-amber-300/20 bg-amber-300/10 text-amber-200 hover:bg-amber-300/10">
+            Örnek veri
+          </Badge>
+        </div>
 
-          <Badge variant="secondary">{revenue.filingForm}</Badge>
+        <div className="flex items-center gap-3">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-bold tracking-wide text-white ring-1 ring-white/10">
+            {revenue.ticker.slice(0, 3)}
+          </div>
+          <div className="min-w-0">
+            <CardTitle className="truncate text-lg font-semibold text-white">
+              {revenue.companyName}
+            </CardTitle>
+            <CardDescription className="mt-1 text-slate-400">
+              {revenue.ticker} <span className="px-1 text-slate-600">/</span>{" "}
+              Gelir raporu
+            </CardDescription>
+          </div>
+          <div className="ml-auto hidden items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs text-slate-300 sm:flex">
+            <span className="size-1.5 rounded-full bg-emerald-400" />
+            {revenue.filingForm}
+          </div>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-5">
-        <div className="rounded-xl bg-muted/50 p-4">
-          <p className="text-sm text-muted-foreground">Raporlanan gelir</p>
-
-          <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-            <span className="ml-2 text-base font-medium text-muted-foreground">
-              milyar {revenue.currency}
-            </span>
-          </p>
-
-          <p className="mt-2 text-sm text-muted-foreground">
-            {formatCurrency(revenue.value, revenue.currency)}
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Detail
-            icon={CalendarDays}
-            label="Raporlama dönemi"
-            value={`${formatDate(revenue.periodStart)} – ${formatDate(revenue.periodEnd)}`}
+      <CardContent className="relative px-5 pb-5 pt-7 sm:px-7 sm:pb-7">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm text-slate-400">Raporlanan gelir</p>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-5xl font-semibold tracking-[-0.06em] text-white sm:text-6xl">
+                {formatBillions(revenue.value)}
+              </span>
+              <span className="text-sm font-medium uppercase tracking-wider text-emerald-300">
+                milyar {revenue.currency}
+              </span>
+            </div>
+          </div>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="mb-1 size-5 text-emerald-300"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t pt-4">
-          <div>
-            <p className="text-sm font-medium">Veri kaynağı</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              U.S. Securities and Exchange Commission
+        <p className="mt-2 font-mono text-sm text-slate-400">
+          {formatCurrency(revenue.value, revenue.currency)}
+        </p>
+
+        <div className="my-6 h-px bg-gradient-to-r from-white/20 via-white/10 to-transparent" />
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/[0.06]">
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+              <CalendarDays className="size-3.5 text-emerald-300" />
+              Dönem
+            </div>
+            <p className="mt-2 text-sm font-medium text-white">
+              {formatDate(revenue.periodStart)}
+              <span className="px-1.5 text-slate-500">—</span>
+              {formatDate(revenue.periodEnd)}
             </p>
           </div>
 
-          <a
-            href={revenue.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SEC kaynağını yeni sekmede aç"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent"
-          >
-            SEC
-            <ExternalLink className="size-3.5" />
-          </a>
+          <div className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/[0.06]">
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+              <FileText className="size-3.5 text-emerald-300" />
+              Rapor
+            </div>
+            <p className="mt-2 text-sm font-medium text-white">
+              {revenue.filingForm}
+              <span className="px-1.5 text-slate-500">·</span>
+              {revenue.filedAt ? formatDate(revenue.filedAt) : "Tarih belirtilmedi"}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-300/15 bg-amber-300/[0.06] px-3.5 py-3 text-xs leading-5 text-amber-100/80">
+          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-300" />
+          <p>
+            <span className="font-semibold text-amber-200">
+              Eğitim amaçlı örnek veri.
+            </span>{" "}
+            Gerçek SEC verisi değildir; finansal kararlar için kullanılmamalıdır.
+          </p>
         </div>
       </CardContent>
     </Card>

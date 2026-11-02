@@ -2,7 +2,7 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { env } from "./config/env.js";
 import { chatRoutes } from "./modules/chat/chat.route.js";
-import { secRoute } from "./modules/sec/sec.route.js";
+import { secRoute } from "./modules/ticker/ticker.route.js";
 
 export const app = Fastify({
   logger: true,

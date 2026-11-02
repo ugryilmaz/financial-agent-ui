@@ -1,17 +1,17 @@
 import { tool } from "ai";
 
-import { getLatestQuarterRevenue } from "../sec/sec.service.js";
+import { getLatestQuarterRevenue } from "../ticker/ticker.service.js";
 import {
   revenueComparisonToolInputSchema,
   revenueToolInputSchema,
-} from "../sec/sec.schema.js";
+} from "../ticker/ticker.schema.js";
 
 export const FinancialTools = {
   getLatestQuarterRevenue: tool({
     description: [
-      "Bir şirketin SEC EDGAR kayıtlarından en güncel uygun",
+      "Eğitim amaçlı mock veri setinden bir şirketin örnek",
       "üç aylık gelir verisini getirir.",
-      "Yalnızca gerçek SEC verisini kullanır.",
+      "Bu değerler gerçek SEC verisi değildir.",
       "Kullanıcının şirket geliriyle ilgili sorularında bu aracı çağır.",
     ].join(" "),
 
@@ -24,8 +24,9 @@ export const FinancialTools = {
 
   compareCompanyRevenue: tool({
     description: [
-      "İki veya daha fazla şirketin SEC kayıtlarındaki",
-      "en güncel uygun gelir verilerini karşılaştırmak için getirir.",
+      "İki veya daha fazla şirketin eğitim amaçlı mock veri setindeki",
+      "örnek gelir verilerini karşılaştırmak için getirir.",
+      "Bu değerler gerçek SEC verisi değildir.",
       "Kullanıcı birden fazla şirketin gelirini karşılaştırmak istediğinde kullan.",
     ].join(" "),
 

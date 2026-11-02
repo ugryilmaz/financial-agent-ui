@@ -1,7 +1,10 @@
 import type { FastifyPluginAsync } from "fastify";
 import { z } from "zod";
 
-import { getLatestQuarterRevenue } from "./sec.service.js";
+import {
+  getLatestQuarterRevenue,
+  TickerNotFoundError,
+} from "./ticker.service.js";
 
 const tickerParamsSchema = z.object({
   ticker: z
@@ -29,10 +32,17 @@ export const secRoute: FastifyPluginAsync = async (app) => {
 
       return { data };
     } catch (error: unknown) {
-      request.log.error({ err: error }, "SEC finansal verisi alınamadı");
+      if (error instanceof TickerNotFoundError) {
+        return reply.code(404).send({
+          error: "TICKER_NOT_FOUND",
+          message: error.message,
+        });
+      }
 
-      return reply.code(502).send({
-        message: "SEC verisine şu anda erişilemedi.",
+      request.log.error({ err: error }, "Mock SEC verisi alınamadı");
+
+      return reply.code(500).send({
+        message: "Mock SEC verisi şu anda alınamadı.",
       });
     }
   });

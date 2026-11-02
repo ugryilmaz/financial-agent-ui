@@ -227,8 +227,9 @@ export default function Home() {
                       </h2>
 
                       <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
-                        Bir şirket seç. Sonra SEC üzerinden yayımlanan finansal
-                        gelir verisini sorgulayalım.
+                        AAPL, MSFT veya NVDA için eğitim amaçlı mock gelir
+                        verilerini sorgulayalım. Veriler gerçek SEC verisi
+                        değildir.
                       </p>
                     </div>
 
@@ -270,6 +271,7 @@ export default function Home() {
                       key={item.id}
                       messageId={item.id}
                       scrollAnchor
+                      className="px-1 py-1 sm:px-2"
                     >
                       <Message align={isUser ? "end" : "start"}>
                         <MessageContent>

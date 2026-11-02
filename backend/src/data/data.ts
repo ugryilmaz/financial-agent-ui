@@ -1,0 +1,40 @@
+import type { QuarterlyRevenue } from "../modules/ticker/ticker.schema.js";
+
+export const mockQuarterlyRevenueData = [
+  {
+    ticker: "AAPL",
+    companyName: "Apple",
+    metric: "revenue",
+    value: 94_800_000_000,
+    currency: "USD",
+    periodStart: "2026-01-01",
+    periodEnd: "2026-03-31",
+    filedAt: "2026-04-30",
+    filingForm: "10-Q",
+    dataSource: "mock",
+  },
+  {
+    ticker: "MSFT",
+    companyName: "Microsoft",
+    metric: "revenue",
+    value: 81_200_000_000,
+    currency: "USD",
+    periodStart: "2026-01-01",
+    periodEnd: "2026-03-31",
+    filedAt: "2026-04-28",
+    filingForm: "10-Q",
+    dataSource: "mock",
+  },
+  {
+    ticker: "NVDA",
+    companyName: "NVIDIA",
+    metric: "revenue",
+    value: 44_100_000_000,
+    currency: "USD",
+    periodStart: "2026-01-01",
+    periodEnd: "2026-03-31",
+    filedAt: "2026-05-20",
+    filingForm: "10-Q",
+    dataSource: "mock",
+  },
+] satisfies readonly QuarterlyRevenue[];

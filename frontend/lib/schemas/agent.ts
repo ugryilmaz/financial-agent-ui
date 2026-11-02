@@ -10,7 +10,7 @@ export const revenueSchema = z.object({
   periodEnd: z.string(),
   filedAt: z.string().nullable(),
   filingForm: z.enum(["10-Q", "10-K"]),
-  sourceUrl: z.string(),
+  dataSource: z.literal("mock"),
 });
 
 export const responseSchema = z.object({
