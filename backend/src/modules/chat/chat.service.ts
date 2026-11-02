@@ -2,7 +2,7 @@ import { generateText, Output, stepCountIs } from "ai";
 import { model } from "../ai/client.js";
 import { FinancialTools } from "./chat.tool.js";
 import { chatResponseSchema, type ChatResponse } from "./chat.schema.js";
-import { orchestratorAgent } from "./agents/orchestrator.agent.js";
+import { orchestratorAgent } from "./agents/orchestrator/orchestrator.agent.js";
 
 /*export async function FinancialQuestion(message: string) {
   const result = await generateText({

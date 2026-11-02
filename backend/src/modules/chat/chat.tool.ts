@@ -14,9 +14,7 @@ export const FinancialTools = {
       "Bu değerler gerçek SEC verisi değildir.",
       "Kullanıcının şirket geliriyle ilgili sorularında bu aracı çağır.",
     ].join(" "),
-
     inputSchema: revenueToolInputSchema,
-
     execute: async ({ ticker }) => {
       return getLatestQuarterRevenue(ticker);
     },
@@ -29,9 +27,7 @@ export const FinancialTools = {
       "Bu değerler gerçek SEC verisi değildir.",
       "Kullanıcı birden fazla şirketin gelirini karşılaştırmak istediğinde kullan.",
     ].join(" "),
-
     inputSchema: revenueComparisonToolInputSchema,
-
     execute: async ({ tickers }) => {
       const companies = await Promise.all(
         tickers.map((ticker) => getLatestQuarterRevenue(ticker)),
