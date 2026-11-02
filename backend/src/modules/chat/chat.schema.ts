@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { quarterlyRevenueSchema } from "../ticker/ticker.schema.js";
 
 export const chatRequestSchema = z.object({
   message: z
@@ -8,40 +9,24 @@ export const chatRequestSchema = z.object({
     .max(2000, "Mesaj en fazla 2000 karakter olabilir."),
 });
 
-export const chatResponseSchema = z.object({
-  intent: z
-    .enum([
-      "company_overview",
-      "financial_statements",
-      "historical_prices",
-      "price_forecast",
-      "general_question",
-    ])
-    .describe("Kullanıcının finansal isteğinin amacı."),
+export const chatResponseSchema = z.union([
+  z.object({
+    type: z.literal("text"),
+    text: z.string(),
+  }),
 
-  ticker: z
-    .string()
-    .describe("İstenen hisse sembolü; belirtilmemişse boş metin."),
+  z.object({
+    type: z.literal("financial"),
+    data: quarterlyRevenueSchema,
+  }),
 
-  period: z
-    .enum([
-      "latest_quarter",
-      "last_12_months",
-      "future_5_trading_days",
-      "not_specified",
-    ])
-    .describe("İstenen finansal zaman aralığı."),
-
-  ui: z
-    .enum([
-      "summary_card",
-      "financial_table",
-      "line_chart",
-      "forecast_chart",
-      "chat_text",
-    ])
-    .describe("Sonucu göstermek için uygun arayüz türü."),
-});
+  z.object({
+    type: z.literal("comparison"),
+    data: z.object({
+      companies: z.array(quarterlyRevenueSchema).min(2).max(5),
+    }),
+  }),
+]);
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
 

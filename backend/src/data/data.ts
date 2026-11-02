@@ -1,6 +1,6 @@
 import type { QuarterlyRevenue } from "../modules/ticker/ticker.schema.js";
 
-export const mockQuarterlyRevenueData = [
+export const quarterlyRevenueData = [
   {
     ticker: "AAPL",
     companyName: "Apple",

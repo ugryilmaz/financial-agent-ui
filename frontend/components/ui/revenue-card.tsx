@@ -16,12 +16,6 @@ import {
 import type { Revenue } from "@/lib/schemas/agent";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
-function formatBillions(value: number) {
-  return new Intl.NumberFormat("tr-TR", {
-    maximumFractionDigits: 1,
-  }).format(value / 1_000_000_000);
-}
-
 export function RevenueCard({ revenue }: { revenue: Revenue }) {
   return (
     <Card className="relative mt-3 w-full max-w-xl gap-0 overflow-hidden border border-white/10 bg-slate-950 py-0 text-white shadow-xl shadow-slate-950/10 ring-0">
@@ -67,7 +61,7 @@ export function RevenueCard({ revenue }: { revenue: Revenue }) {
             <p className="text-sm text-slate-400">Raporlanan gelir</p>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-[-0.06em] text-white sm:text-6xl">
-                {formatBillions(revenue.value)}
+                {revenue.value}
               </span>
               <span className="text-sm font-medium uppercase tracking-wider text-emerald-300">
                 milyar {revenue.currency}
@@ -107,7 +101,9 @@ export function RevenueCard({ revenue }: { revenue: Revenue }) {
             <p className="mt-2 text-sm font-medium text-white">
               {revenue.filingForm}
               <span className="px-1.5 text-slate-500">·</span>
-              {revenue.filedAt ? formatDate(revenue.filedAt) : "Tarih belirtilmedi"}
+              {revenue.filedAt
+                ? formatDate(revenue.filedAt)
+                : "Tarih belirtilmedi"}
             </p>
           </div>
         </div>
@@ -118,7 +114,8 @@ export function RevenueCard({ revenue }: { revenue: Revenue }) {
             <span className="font-semibold text-amber-200">
               Eğitim amaçlı örnek veri.
             </span>{" "}
-            Gerçek SEC verisi değildir; finansal kararlar için kullanılmamalıdır.
+            Gerçek SEC verisi değildir; finansal kararlar için
+            kullanılmamalıdır.
           </p>
         </div>
       </CardContent>

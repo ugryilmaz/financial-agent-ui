@@ -21,30 +21,14 @@ import {
 
 import { RevenueCard } from "@/components/ui/revenue-card";
 import { RevenueComparison } from "@/components/ui/revenue-comparison";
-import {
-  revenueComparisonSchema,
-  revenueSchema,
-  type AgentStep,
-  type Revenue,
-  type RevenueComparison as RevenueComparisonData,
-} from "@/lib/schemas/agent";
+import { responseSchema, type AssistantPart } from "@/lib/schemas/agent";
 import { Badge } from "@/components/ui/badge";
-
-type ChatResponse = {
-  data?: {
-    answer?: unknown;
-    steps?: AgentStep[];
-  };
-  message?: unknown;
-  error?: unknown;
-};
 
 type ChatMessage = {
   id: string;
   role: "user" | "assistant";
-  content: string;
-  revenue?: Revenue;
-  comparison?: RevenueComparisonData;
+  content?: string;
+  parts?: AssistantPart[];
 };
 
 const SUGGESTED_COMPANIES = [
@@ -118,56 +102,23 @@ export default function Home() {
         body: JSON.stringify({ message }),
       });
 
-      const payload = (await response.json()) as ChatResponse;
+      console.log("Response", response);
 
-      console.log("payload:", payload);
+      const body: unknown = await response.json();
 
       if (!response.ok) {
-        const errorMessage = "Backend isteği başarısız oldu.";
-        throw new Error(errorMessage);
+        throw new Error("Backend isteği başarısız oldu.");
       }
 
-      const answer = payload.data?.answer;
-      const steps = payload.data?.steps;
-
-      let revenue: Revenue | undefined;
-      let comparison: RevenueComparisonData | undefined;
-      for (const step of steps ?? []) {
-        for (const result of step.toolResults ?? []) {
-          if (result.toolName === "getLatestQuarterRevenue") {
-            const parsedRevenue = revenueSchema.safeParse(result.output);
-
-            if (!parsedRevenue.success) {
-              throw new Error("Validasyon hatası");
-            }
-            revenue = parsedRevenue.data;
-          }
-          if (result.toolName === "compareCompanyRevenue") {
-            const parsed = revenueComparisonSchema.safeParse(result.output);
-
-            if (!parsed.success) {
-              throw new Error("Geçersiz karşılaştırma verisi");
-            }
-
-            comparison = parsed.data;
-          }
-        }
-      }
-
-      if (typeof answer !== "string") {
-        throw new Error(
-          `Beklenmeyen backend yanıtı: ${JSON.stringify(payload)}`,
-        );
-      }
+      const payload = responseSchema.parse(body);
 
       setMessages((current) =>
         current.map((item) =>
           item.id === assistantMessageId
             ? {
                 ...item,
-                content: answer,
-                revenue,
-                comparison,
+                content: undefined,
+                parts: payload.data.parts,
               }
             : item,
         ),
@@ -239,7 +190,11 @@ export default function Home() {
                           key={company.ticker}
                           type="button"
                           disabled={isLoading}
-                          onClick={() => console.log("test")}
+                          onClick={() =>
+                            setInput(
+                              `${company.name} şirketinin son çeyrek gelirini göster.`,
+                            )
+                          }
                           className="group rounded-xl border bg-card p-4 text-left transition-colors hover:border-primary/50 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <div className="mb-4 flex items-start justify-between gap-2">
@@ -256,10 +211,6 @@ export default function Home() {
                         </button>
                       ))}
                     </div>
-
-                    <p className="mt-5 text-xs text-muted-foreground">
-                      Başka bir şirket kodunu da mesaj alanına yazabilirsin.
-                    </p>
                   </div>
                 )}
 
@@ -275,19 +226,44 @@ export default function Home() {
                     >
                       <Message align={isUser ? "end" : "start"}>
                         <MessageContent>
-                          <Bubble
-                            align={isUser ? "end" : "start"}
-                            variant={isUser ? "muted" : "default"}
-                          >
-                            <BubbleContent>{item.content}</BubbleContent>
-                          </Bubble>
+                          {item.content && (
+                            <Bubble
+                              align={isUser ? "end" : "start"}
+                              variant={isUser ? "muted" : "default"}
+                            >
+                              <BubbleContent>{item.content}</BubbleContent>
+                            </Bubble>
+                          )}
 
-                          {item.revenue && (
-                            <RevenueCard revenue={item.revenue} />
-                          )}
-                          {item.comparison && (
-                            <RevenueComparison comparison={item.comparison} />
-                          )}
+                          {item.parts?.map((part, index) => {
+                            const key = `${item.id}-${index}`;
+
+                            switch (part.type) {
+                              case "text":
+                                return (
+                                  <Bubble
+                                    key={key}
+                                    align="start"
+                                    variant="default"
+                                  >
+                                    <BubbleContent>{part.text}</BubbleContent>
+                                  </Bubble>
+                                );
+
+                              case "financial":
+                                return (
+                                  <RevenueCard key={key} revenue={part.data} />
+                                );
+
+                              case "comparison":
+                                return (
+                                  <RevenueComparison
+                                    key={key}
+                                    comparison={part.data}
+                                  />
+                                );
+                            }
+                          })}
                         </MessageContent>
                       </Message>
                     </MessageScrollerItem>

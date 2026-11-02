@@ -5,43 +5,45 @@ export const revenueSchema = z.object({
   companyName: z.string(),
   metric: z.literal("revenue"),
   value: z.number(),
-  currency: z.literal("USD"),
+  currency: z.string().min(1),
   periodStart: z.string(),
   periodEnd: z.string(),
   filedAt: z.string().nullable(),
   filingForm: z.enum(["10-Q", "10-K"]),
-  dataSource: z.literal("mock"),
-});
-
-export const responseSchema = z.object({
-  data: z.object({
-    answer: z.string(),
-    steps: z.array(
-      z.object({
-        toolCalls: z.array(
-          z.object({
-            toolName: z.string(),
-            input: z.unknown(),
-          }),
-        ),
-        toolResults: z.array(
-          z.object({
-            toolName: z.string(),
-            output: z.unknown(),
-          }),
-        ),
-      }),
-    ),
-  }),
+  dataSource: z.string().min(1),
 });
 
 export const revenueComparisonSchema = z.object({
   companies: z.array(revenueSchema).min(2).max(5),
 });
 
+export const assistantSchema = z.union([
+  z.object({
+    type: z.literal("text"),
+    text: z.string(),
+  }),
+
+  z.object({
+    type: z.literal("financial"),
+    data: revenueSchema,
+  }),
+
+  z.object({
+    type: z.literal("comparison"),
+    data: revenueComparisonSchema,
+  }),
+]);
+
+export const responseSchema = z.object({
+  data: z.object({
+    parts: z.array(assistantSchema),
+  }),
+});
+
+export type AssistantPart = z.infer<typeof assistantSchema>;
+
+export type AgentResponse = z.infer<typeof responseSchema>;
+
 export type RevenueComparison = z.infer<typeof revenueComparisonSchema>;
 
 export type Revenue = z.infer<typeof revenueSchema>;
-export type AgentResponse = z.infer<typeof responseSchema>;
-
-export type AgentStep = AgentResponse["data"]["steps"][number];

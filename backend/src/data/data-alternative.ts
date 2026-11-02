@@ -1,0 +1,32 @@
+export const alternativeRevenueData = [
+  {
+    symbol: "AAPL",
+    company: "Apple",
+    revenueUsd: 94_800_000_000,
+    quarterStart: "2026-01-01",
+    quarterEnd: "2026-03-31",
+    reportDate: "2026-04-30",
+    reportType: "10-Q",
+    source: "mock",
+  },
+  {
+    symbol: "MSFT",
+    company: "Microsoft",
+    revenueUsd: 81_200_000_000,
+    quarterStart: "2026-01-01",
+    quarterEnd: "2026-03-31",
+    reportDate: "2026-04-28",
+    reportType: "10-Q",
+    source: "mock",
+  },
+  {
+    symbol: "NVDA",
+    company: "NVIDIA",
+    revenueUsd: 44_100_000_000,
+    quarterStart: "2026-01-01",
+    quarterEnd: "2026-03-31",
+    reportDate: "2026-05-20",
+    reportType: "10-Q",
+    source: "mock",
+  },
+] as const;

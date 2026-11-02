@@ -5,12 +5,12 @@ export const quarterlyRevenueSchema = z.object({
   companyName: z.string(),
   metric: z.literal("revenue"),
   value: z.number(),
-  currency: z.literal("USD"),
+  currency: z.string().min(1),
   periodStart: z.string(),
   periodEnd: z.string(),
   filedAt: z.string().nullable(),
   filingForm: z.enum(["10-Q", "10-K"]),
-  dataSource: z.literal("mock"),
+  dataSource: z.string().min(1),
 });
 
 export const revenueToolInputSchema = z.object({

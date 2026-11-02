@@ -9,8 +9,8 @@ import {
 export const FinancialTools = {
   getLatestQuarterRevenue: tool({
     description: [
-      "Eğitim amaçlı mock veri setinden bir şirketin örnek",
-      "üç aylık gelir verisini getirir.",
+      "Eğitim amaçlı veri setinden bir şirketin örnek",
+      "gelir verilerini getirir.",
       "Bu değerler gerçek SEC verisi değildir.",
       "Kullanıcının şirket geliriyle ilgili sorularında bu aracı çağır.",
     ].join(" "),
