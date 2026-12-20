@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Saira } from "next/font/google";
 import "./globals.css";
+import { GenerativeUIStoreProvider } from "@/store/provider";
+import { StorePlayground } from "@/store/playground";
 
 const saira = Saira({
   variable: "--font-sans",
@@ -23,7 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${saira.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <GenerativeUIStoreProvider>{children}</GenerativeUIStoreProvider>
+      </body>
     </html>
   );
 }

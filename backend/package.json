@@ -1,5 +1,5 @@
 {
-  "name": "@financial-agent-ui-with-timestral/backend",
+  "name": "@financial-agent-ui/backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",

@@ -67,8 +67,7 @@ export async function handoffQuestion(
     }
 
     default: {
-      const unreachable: never = decision;
-      throw new Error(`Desteklenmeyen karar: ${unreachable}`);
+      throw new Error(`Desteklenmeyen karar`);
     }
   }
 }

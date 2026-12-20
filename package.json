@@ -1,5 +1,5 @@
 {
-  "name": "financial-agent-ui-with-timestral",
+  "name": "financial-agent-ui",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,9 +8,9 @@
     "frontend"
   ],
   "scripts": {
-    "dev:backend": "npm run dev --workspace @financial-agent-ui-with-timestral/backend",
-    "dev:frontend": "npm run dev --workspace @financial-agent-ui-with-timestral/frontend",
+    "dev:backend": "npm run dev --workspace @financial-agent-ui/backend",
+    "dev:frontend": "npm run dev --workspace @financial-agent-ui/frontend",
     "build": "npm run build --workspaces --if-present",
-    "test:backend": "npm run test --workspace @financial-agent-ui-with-timestral/backend"
+    "test:backend": "npm run test --workspace @financial-agent-ui/backend"
   }
 }

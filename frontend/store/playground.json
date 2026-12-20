@@ -1,0 +1,49 @@
+{
+  "components": [
+    {
+      "type": "bound-text",
+      "id": "selected-ticker",
+      "props": {
+        "label": "Seçili şirket",
+        "binding": {
+          "path": "/selectedTicker"
+        }
+      }
+    },
+    {
+      "type": "bound-text",
+      "id": "display-currency",
+      "props": {
+        "label": "Para birimi",
+        "binding": {
+          "path": "/displayCurrency"
+        }
+      }
+    },
+    {
+      "type": "ticker-form",
+      "id": "company-ticker-form",
+      "props": {
+        "title": "Şirket seçimi",
+        "label": "Şirket kodu",
+        "placeholder": "AAPL veya MSFT",
+        "submitLabel": "Şirketi seç",
+        "submitAction": {
+          "type": "set-selected-ticker"
+        }
+      }
+    }
+  ],
+  "watchers": [
+    {
+      "id": "watch-selected-ticker",
+      "watch": {
+        "path": "/selectedTicker"
+      },
+      "effect": {
+        "type": "log-state-change",
+        "message": "Seçili şirket değişti"
+      }
+    }
+  ]
+}
